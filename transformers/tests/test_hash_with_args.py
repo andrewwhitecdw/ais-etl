@@ -22,6 +22,9 @@ logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
 )
 
+# Seeded RNG so generated hash seeds are reproducible across test runs.
+_SEEDED_RNG = random.Random(42)
+
 
 def _upload_test_files(test_bck: Bucket, local_files: Dict[str, Path]) -> None:
     """
@@ -48,7 +51,7 @@ def _verify_test_files(
     Verify that the files in the bucket match the hash.
     """
     for filename, path in local_files.items():
-        seed = random.randint(0, 1000)
+        seed = _SEEDED_RNG.randint(0, 1000)
         reader = test_bck.object(filename).get_reader(
             etl=ETLConfig(etl_name, args=str(seed))
         )
