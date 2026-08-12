@@ -18,9 +18,6 @@ from tests.const import INLINE_PARAM_COMBINATIONS
 
 # Configure module-level logger
 logger = logging.getLogger(__name__)
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-)
 
 
 def _upload_test_files(test_bck: Bucket, local_files: Dict[str, Path]) -> None:
