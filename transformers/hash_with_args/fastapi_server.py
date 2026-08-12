@@ -17,6 +17,9 @@ from typing import Optional
 import xxhash
 from aistore.sdk.etl.webserver.fastapi_server import FastAPIServer
 
+# xxhash64 seed must fit in an unsigned 64-bit integer
+_MAX_XXH64_SEED = 2**64 - 1
+
 
 class HashWithArgs(FastAPIServer):
     """
@@ -74,6 +77,9 @@ class HashWithArgs(FastAPIServer):
         if etl_args:
             try:
                 seed = int(etl_args)
+                if not (0 <= seed <= _MAX_XXH64_SEED):
+                    raise ValueError(
+                        f"etl_args seed {seed} out of unsigned 64-bit range")
             except ValueError:
                 self.logger.warning(
                     "Invalid etl_args seed=%r, using default_seed=%d",
