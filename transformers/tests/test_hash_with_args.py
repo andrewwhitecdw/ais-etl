@@ -36,7 +36,7 @@ def _calculate_hash(data, seed):
     """Computes the seeded hash of a given file."""
     hasher = xxhash.xxh64(seed=seed)
     hasher.update(data)
-    return hasher.hexdigest().encode()
+    return hasher.hexdigest().encode("ascii")
 
 
 def _verify_test_files(
