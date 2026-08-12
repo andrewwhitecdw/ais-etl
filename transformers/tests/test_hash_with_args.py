@@ -73,7 +73,7 @@ def _verify_test_files(
 
 # pylint: disable=too-many-arguments
 @pytest.mark.parametrize("server_type, comm_type, use_fqn", INLINE_PARAM_COMBINATIONS)
-def test_echo_transformer(
+def test_hash_with_args_transformer(
     test_bck: Bucket,
     local_files: Dict[str, Path],
     etl_factory,
